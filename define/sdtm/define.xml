@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?xml-stylesheet type="text/xsl" href="../define2-1-0.xsl"?>
-<ODM xmlns="http://www.cdisc.org/ns/odm/v1.3" xmlns:def="http://www.cdisc.org/ns/def/v2.1" xmlns:xlink="http://www.w3.org/1999/xlink" ODMVersion="1.3.2" FileType="Snapshot" FileOID="define.sdtm" CreationDateTime="2026-10-02T18:40:09" Originator="P2 portfolio" SourceSystem="make_define.py" SourceSystemVersion="1.0">
+<ODM xmlns="http://www.cdisc.org/ns/odm/v1.3" xmlns:def="http://www.cdisc.org/ns/def/v2.1" xmlns:xlink="http://www.w3.org/1999/xlink" ODMVersion="1.3.2" FileType="Snapshot" FileOID="define.sdtm" CreationDateTime="2026-11-27T22:55:01" Originator="P2 portfolio" SourceSystem="make_define.py" SourceSystemVersion="1.0">
   <Study OID="CDISCPILOT01">
     <GlobalVariables>
       <StudyName>CDISCPILOT01</StudyName>
@@ -261,6 +261,22 @@
         <ItemRef ItemOID="IT.RS.RSDTC" OrderNumber="19" Mandatory="No" Role="Timing" />
         <ItemRef ItemOID="IT.RS.RSDY" OrderNumber="20" Mandatory="No" MethodOID="MT.DY" Role="Timing" />
         <def:Class Name="FINDINGS" />
+      </ItemGroupDef>
+      <ItemGroupDef OID="IG.TS" Name="TS" Repeating="Yes" IsReferenceData="No" SASDatasetName="TS" Purpose="Tabulation" def:Structure="One record per trial summary parameter value" def:ArchiveLocationID="LF.TS" def:CommentOID="COM.TD" def:StandardOID="STD.SDTMIG">
+        <Description>
+          <TranslatedText xml:lang="en">Trial Summary</TranslatedText>
+        </Description>
+        <ItemRef ItemOID="IT.TS.STUDYID" OrderNumber="1" Mandatory="Yes" KeySequence="1" Role="Identifier" />
+        <ItemRef ItemOID="IT.TS.DOMAIN" OrderNumber="2" Mandatory="Yes" Role="Identifier" />
+        <ItemRef ItemOID="IT.TS.TSSEQ" OrderNumber="3" Mandatory="Yes" KeySequence="3" Role="Identifier" />
+        <ItemRef ItemOID="IT.TS.TSPARMCD" OrderNumber="4" Mandatory="Yes" KeySequence="2" Role="Topic" />
+        <ItemRef ItemOID="IT.TS.TSPARM" OrderNumber="5" Mandatory="Yes" Role="Synonym Qualifier" />
+        <ItemRef ItemOID="IT.TS.TSVAL" OrderNumber="6" Mandatory="No" Role="Result Qualifier" />
+        <ItemRef ItemOID="IT.TS.TSVALNF" OrderNumber="7" Mandatory="No" Role="Result Qualifier" />
+        <ItemRef ItemOID="IT.TS.TSVALCD" OrderNumber="8" Mandatory="No" Role="Result Qualifier" />
+        <ItemRef ItemOID="IT.TS.TSVCDREF" OrderNumber="9" Mandatory="No" Role="Result Qualifier" />
+        <ItemRef ItemOID="IT.TS.TSVCDVER" OrderNumber="10" Mandatory="No" Role="Result Qualifier" />
+        <def:Class Name="TRIAL DESIGN" />
       </ItemGroupDef>
       <ItemDef OID="IT.DM.STUDYID" Name="STUDYID" SASFieldName="STUDYID" DataType="text" Length="12">
         <Description>
@@ -1146,6 +1162,66 @@
         </Description>
         <def:Origin Type="Derived" />
       </ItemDef>
+      <ItemDef OID="IT.TS.STUDYID" Name="STUDYID" SASFieldName="STUDYID" DataType="text" Length="12">
+        <Description>
+          <TranslatedText xml:lang="en">Study Identifier</TranslatedText>
+        </Description>
+        <def:Origin Type="Assigned" />
+      </ItemDef>
+      <ItemDef OID="IT.TS.DOMAIN" Name="DOMAIN" SASFieldName="DOMAIN" DataType="text" Length="2">
+        <Description>
+          <TranslatedText xml:lang="en">Domain Abbreviation</TranslatedText>
+        </Description>
+        <def:Origin Type="Assigned" />
+      </ItemDef>
+      <ItemDef OID="IT.TS.TSSEQ" Name="TSSEQ" SASFieldName="TSSEQ" DataType="integer" Length="8">
+        <Description>
+          <TranslatedText xml:lang="en">Sequence Number</TranslatedText>
+        </Description>
+        <def:Origin Type="Assigned" />
+      </ItemDef>
+      <ItemDef OID="IT.TS.TSPARMCD" Name="TSPARMCD" SASFieldName="TSPARMCD" DataType="text" Length="8">
+        <Description>
+          <TranslatedText xml:lang="en">Trial Summary Parameter Short Name</TranslatedText>
+        </Description>
+        <def:Origin Type="Assigned" />
+      </ItemDef>
+      <ItemDef OID="IT.TS.TSPARM" Name="TSPARM" SASFieldName="TSPARM" DataType="text" Length="40">
+        <Description>
+          <TranslatedText xml:lang="en">Trial Summary Parameter</TranslatedText>
+        </Description>
+        <def:Origin Type="Assigned" />
+      </ItemDef>
+      <ItemDef OID="IT.TS.TSVAL" Name="TSVAL" SASFieldName="TSVAL" DataType="text" Length="179">
+        <Description>
+          <TranslatedText xml:lang="en">Parameter Value</TranslatedText>
+        </Description>
+        <def:Origin Type="Assigned" />
+      </ItemDef>
+      <ItemDef OID="IT.TS.TSVALNF" Name="TSVALNF" SASFieldName="TSVALNF" DataType="text" Length="4">
+        <Description>
+          <TranslatedText xml:lang="en">Parameter Null Flavor</TranslatedText>
+        </Description>
+        <def:Origin Type="Assigned" />
+      </ItemDef>
+      <ItemDef OID="IT.TS.TSVALCD" Name="TSVALCD" SASFieldName="TSVALCD" DataType="text" Length="11">
+        <Description>
+          <TranslatedText xml:lang="en">Parameter Value Code</TranslatedText>
+        </Description>
+        <def:Origin Type="Assigned" />
+      </ItemDef>
+      <ItemDef OID="IT.TS.TSVCDREF" Name="TSVCDREF" SASFieldName="TSVCDREF" DataType="text" Length="18">
+        <Description>
+          <TranslatedText xml:lang="en">Name of the Reference Terminology</TranslatedText>
+        </Description>
+        <def:Origin Type="Assigned" />
+      </ItemDef>
+      <ItemDef OID="IT.TS.TSVCDVER" Name="TSVCDVER" SASFieldName="TSVCDVER" DataType="text" Length="10">
+        <Description>
+          <TranslatedText xml:lang="en">Version of the Reference Terminology</TranslatedText>
+        </Description>
+        <def:Origin Type="Assigned" />
+      </ItemDef>
       <ItemDef OID="IT.TR.TRORRES.TRTESTCD.LDIAM.LPERP.DIAMETER.SUMDIAM" Name="TRORRES.TRTESTCD.LDIAM.LPERP.DIAMETER.SUMDIAM" SASFieldName="TRORRES.TRTESTCD.LDIAM.LPERP.DIAMETER.SUMDIAM" DataType="float" Length="11">
         <Description>
           <TranslatedText xml:lang="en">Result or Finding in Original Units</TranslatedText>
@@ -1597,7 +1673,7 @@
       </def:CommentDef>
       <def:CommentDef OID="COM.TD">
         <Description>
-          <TranslatedText xml:lang="en">Trial design datasets (TA, TE, TV, TI, TS) are not included. The pharmaversesdtm source has only a TS, which describes the original Alzheimer's study; the synthetic tumor data have no study design or protocol of their own, so TI and the objective and indication parameters of TS would have to be invented. SV SVPRESP is derived from the visit name instead of TV (MT.SVPRESP). Not validated with P21 rules that need these datasets.</TranslatedText>
+          <TranslatedText xml:lang="en">TS describes the source study CDISCPILOT01 (same STUDYID, arms and drug as DM and EX); the tumor domains are synthetic additions and have no protocol of their own. TA, TE, TV and TI are not included, so SV SVPRESP is derived from the visit name instead of TV (MT.SVPRESP). PCLAS is not submitted: xanomeline has no established pharmacologic class.</TranslatedText>
         </Description>
       </def:CommentDef>
       <def:leaf ID="LF.DM" xlink:href="dm.xpt">
@@ -1620,6 +1696,9 @@
       </def:leaf>
       <def:leaf ID="LF.RS" xlink:href="rs.xpt">
         <def:title>rs.xpt</def:title>
+      </def:leaf>
+      <def:leaf ID="LF.TS" xlink:href="ts.xpt">
+        <def:title>ts.xpt</def:title>
       </def:leaf>
     </MetaDataVersion>
   </Study>

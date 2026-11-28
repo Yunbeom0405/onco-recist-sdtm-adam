@@ -28,7 +28,8 @@ older IG version.
 | TR | TRLNKGRP placed before TRLNKID | p350 | Reorder |
 | TR | 6 labels are old | p350 | Relabel |
 | RS | 9 labels are old | p329 | Relabel |
-| TA, TE, TV, TI, TS | Not built: no protocol for the synthetic tumor data; the only trial design source (TS) describes the Alzheimer's study | - | Out of scope, stated in the spec (COM.TD) |
+| TA, TE, TV, TI | Not built: no protocol for the synthetic tumor data | - | Out of scope, stated in the spec (COM.TD) |
+| TS | Source TS is pre-3.4 and describes the Alzheimer's study | - | Rebuilt for 3.4 in `python/trial_summary.py` |
 | All | EPOCH (Perm) not present | - | Decide in spec |
 
 Not findings: VISITNUM, VISIT, VISITDY in DS and EX, and AEDTC in AE are not in the domain

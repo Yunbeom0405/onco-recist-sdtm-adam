@@ -1,6 +1,6 @@
 # Oncology Response Data — SDTM Upgrade and ADaM
 
-Dual-programmed (SAS production, R independent QC) upgrade of public oncology SDTM test data to SDTMIG 3.4, then ADaM, with Define-XML 2.1 and Pinnacle 21 validation. ADaM (ADSL, ADRS, ADTTE, ADTR) follows, with five TLFs.
+Dual-programmed (SAS production, R independent QC) upgrade of public oncology SDTM test data to SDTMIG 3.4, then ADaM (ADSL, ADRS, ADTTE, ADTR) and TLFs, with Define-XML 2.1 and Pinnacle 21 validation.
 
 ## Data
 
@@ -8,7 +8,7 @@ Dual-programmed (SAS production, R independent QC) upgrade of public oncology SD
 
 These are CDISC Pilot subjects (CDISCPILOT01, Alzheimer's disease) with synthetic tumor data added by the pharmaverse team. 254 treated subjects, 52 screen failures. Tumor visits sit on the Pilot visit schedule. This is a programming exercise on test data, not a replication of an oncology study, and not related to any regulatory submission.
 
-Not included: trial design datasets (TA, TE, TV, TI, TS). The tumor data have no protocol of their own, and the only trial design source in the package describes the Alzheimer's study. See COM.TD in the spec.
+TS describes the source study CDISCPILOT01 (`python/trial_summary.py`). TA, TE, TV and TI are not included: the tumor data have no protocol of their own. See COM.TD in the spec.
 
 ## Approach
 
@@ -27,11 +27,11 @@ Changes to the source include: study day recalculated, EPOCH and `--LOBXFL` adde
 
 | Layer | Compared | Result |
 |---|---|---|
-| SDTM | 7 domains (DM, DS, EX, SV, TU, TR, RS) | SAS = R |
+| SDTM | 7 domains (DM, DS, EX, SV, TU, TR, RS); TS from Python | SAS = R |
 | ADaM | 4 datasets (ADSL, ADRS, ADTTE, ADTR) | SAS = R |
 | TLF | 3 tables, 2 figures (cell by cell) | SAS = R |
-| Pinnacle 21 SDTM | with define.xml | 0 errors, 951 warnings, 1 reject (no TS) |
-| Pinnacle 21 ADaM | with define.xml | 0 errors, 0 warnings |
+| Pinnacle 21 SDTM | with define.xml | 0 errors, 0 rejects, 956 warnings (20 rules) |
+| Pinnacle 21 ADaM | with define.xml | 0 errors, 5 warnings (AD9999: SDTM inputs not checked by ADaM rules) |
 
 - Warnings and decisions: [docs/P21-REVIEW.md](docs/P21-REVIEW.md)
 - QC findings: [docs/QC-LOG.md](docs/QC-LOG.md)
@@ -65,7 +65,7 @@ data/source/   XPT exported from pharmaversesdtm (not committed)
 data/derived/  SDTM and ADaM datasets from the SAS programs
 sas/           production programs: sdtm/, adam/, tlf/
 r/             independent QC programs: sdtm/, adam/, tlf/
-python/        define.xml builder
+python/        TS, define.xml builder
 define/        Define-XML 2.1
 docs/          gap analysis, QC log, P21 review
 ```
