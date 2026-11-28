@@ -95,7 +95,7 @@ OTHER = [
 LABELS = {
     "STUDYID": "Study Identifier", "DOMAIN": "Domain Abbreviation", "TSSEQ": "Sequence Number",
     "TSPARMCD": "Trial Summary Parameter Short Name", "TSPARM": "Trial Summary Parameter",
-    "TSVAL": "Parameter Value", "TSVALNF": "Parameter Null Flavor", "TSVALCD": "Parameter Value Code",
+    "TSVAL": "Parameter Value", "TSVALNF": "Parameter Value Null Flavor", "TSVALCD": "Parameter Value Code",
     "TSVCDREF": "Name of the Reference Terminology", "TSVCDVER": "Version of the Reference Terminology",
 }
 
